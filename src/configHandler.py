@@ -94,26 +94,4 @@ def save_config(settings_dict, ini_path=INI_FILENAME):
     Returns:
         tuple: (bool, str) indicating success status and a message.
     """
-    print(f"Attempting to save configuration to: {ini_path}")
-    config = ConfigParser()
-
-    for section, options in settings_dict.items():
-        if not config.has_section(section):
-            config.add_section(section)
-        for option, value in options.items():
-            config.set(section, option, str(value))
-
-    try:
-        with open(ini_path, "w") as f:
-            config.write(f)
-        message = "Settings saved."
-        print(message)
-        return True, message
-    except IOError as e:
-        message = f"Error saving config: {e}"
-        print(message)
-        return False, message
-    except Exception as e:
-        message = f"An unexpected error occurred during save: {e}"
-        print(message)
-        return False, message
+    pass

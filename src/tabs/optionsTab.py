@@ -132,88 +132,29 @@ class OptionsTab(QWidget):
 
     def _handle_interval_check_change(self, state):
         """Enable/disable interval spinbox based on checkbox state and emit signal."""
-        is_enabled = bool(state)
-        self.webhook_interval_spin.setEnabled(is_enabled)
-        self.settingsChanged.emit()
+        pass
 
     def _discover_devices(self):
         """Discover audio devices using appSetup."""
-        self.input_devices, self.output_devices, error = appSetup.discover_audio_devices()
-        if error:
-            QMessageBox.warning(self, "Device Error", f"Could not discover audio devices:\n{error}")
+        pass
 
     def _populate_device_combo(self, combo, devices, selected_name):
         """Populates a QComboBox with device names and selects the one matching selected_name."""
-        combo.clear()
-        selected_list_index = -1 
-
-        for i, device in enumerate(devices):
-            combo.addItem(device['name'], i)
-            print(f"  Adding item: '{device['name']}'")
-
-            if device['name'] == selected_name:
-                selected_list_index = i
-
-        if selected_list_index != -1:
-            combo_index_to_select = combo.findData(selected_list_index)
-            if combo_index_to_select != -1:
-                 print(f"  Setting current index to {combo_index_to_select} (data={selected_list_index})")
-                 combo.setCurrentIndex(combo_index_to_select)
-            else:
-                 print(f"  Warning: Could not find combo box item with data {selected_list_index}, defaulting to index 0.")
-                 if combo.count() > 0:
-                     combo.setCurrentIndex(0)
-        elif combo.count() > 0:
-             combo.setCurrentIndex(0)
+        pass
 
     def _refresh_devices(self):
         """Rediscover devices and repopulate combo boxes."""
-        print("Refreshing audio devices...")
-        current_input_name = self.get_selected_input_device_name()
-        current_output_name = self.get_selected_output_device_name()
-
-        self._discover_devices()
-
-        self.input_combo.blockSignals(True)
-        self.output_combo.blockSignals(True)
-
-        self._populate_device_combo(self.input_combo, self.input_devices, current_input_name)
-        self._populate_device_combo(self.output_combo, self.output_devices, current_output_name)
-
-        self.input_combo.blockSignals(False)
-        self.output_combo.blockSignals(False)
+        pass
 
 
     def get_selected_input_device_name(self):
         """Returns the name of the selected input device."""
-        index = self.input_combo.currentIndex()
-        if index >= 0:
-            device_index = self.input_combo.itemData(index)
-            if 0 <= device_index < len(self.input_devices):
-                return self.input_devices[device_index]['name']
-        return None
+        pass
 
     def get_selected_output_device_name(self):
         """Returns the name of the selected output device."""
-        index = self.output_combo.currentIndex()
-        if index >= 0:
-            device_index = self.output_combo.itemData(index)
-            if 0 <= device_index < len(self.output_devices):
-                return self.output_devices[device_index]['name']
-        return None
+        pass
 
     def get_config_values(self):
         """Returns the current settings from the UI elements."""
-        options = {
-            'threshold': str(self.threshold_spin.value()),
-            'monitor_interval_ms': str(self.monitor_interval_spin.value()),
-            'silence_duration_ms': str(self.silence_duration_spin.value()),
-            'webhookUrl': self.webhook_url_edit.text(),
-            'enableWebhookInterval': str(self.webhook_interval_check.isChecked()),
-            'webhookIntervalSeconds': str(self.webhook_interval_spin.value())
-        }
-        devices = {
-            'inputDevice': self.get_selected_input_device_name() or '',
-            'outputDevice': self.get_selected_output_device_name() or ''
-        }
-        return options, devices
+        pass

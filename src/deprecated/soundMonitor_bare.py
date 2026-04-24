@@ -96,8 +96,7 @@ def callback(indata: np.ndarray, outdata: np.ndarray, frames: int,
     def callback(indata: ndarray, outdata: ndarray, frames: int,
                              time: CData, status: CallbackFlags) -> None
     """
-    # Add the data to the queue
-    audio_queue.put(indata.copy())
+    pass
 
 
 with sd.Stream(callback=callback):
